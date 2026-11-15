@@ -46,23 +46,53 @@ export function getMetrikaClientId(): string {
   return '';
 }
 
+export const GOAL_MAP: Record<string, string> = {
+  lead_submit: 'send-order-83ee',
+  form_submit: 'send-order-83ee',
+};
+
+const recentGoals = new Map<string, number>();
+const DEDUP_WINDOW_MS = 1200;
+
 /**
  * Безопасная отправка целей в Яндекс.Метрику с защитой от ботов (Goal-Poisoning Shield)
+ * и дедупликацией повторных вызовов.
  */
 export const reachGoal = (targetName: string, params?: Record<string, unknown>) => {
-  if (typeof window === 'undefined' || typeof window.ym !== 'function') return;
+  if (typeof window === 'undefined') return;
+
+  const resolvedGoal = GOAL_MAP[targetName] || targetName;
+
+  if (typeof window.ym !== 'function') {
+    const ymQueue: any = function (...args: any[]) {
+      (ymQueue.a = ymQueue.a || []).push(args);
+    };
+    ymQueue.l = 1 * Date.now();
+    window.ym = ymQueue;
+  }
 
   try {
     // Если визит распознан как бот — блокируем отправку коммерческой цели в Метрику,
     // чтобы автостратегии Яндекс.Директа не обучались на ботах
     const isBot = Boolean(window.CROAgent?.isClickbot?.() || window.__ANTIFRAUD_IS_BOT);
-    if (isBot && targetName !== 'bot_detected') {
-      console.warn('[Metrika Shield] Заблокирована цель от бота:', targetName);
-      window.ym(METRIKA_ID, 'userParams', { is_clickbot: 'yes', blocked_goal: targetName });
+    if (isBot && resolvedGoal !== 'bot_detected') {
+      console.warn('[Metrika Shield] Заблокирована цель от бота:', resolvedGoal);
+      window.ym!(METRIKA_ID, 'userParams', { is_clickbot: 'yes', blocked_goal: resolvedGoal });
       return;
     }
 
-    window.ym(METRIKA_ID, 'reachGoal', targetName, params);
+    const identity =
+      (params?.href as string) ||
+      (params?.source as string) ||
+      (params?.productName as string) ||
+      '';
+    const dedupKey = `${resolvedGoal}:${identity}`;
+    const now = Date.now();
+    const lastTime = recentGoals.get(dedupKey) || 0;
+    if (now - lastTime < DEDUP_WINDOW_MS) return;
+
+    window.ym!(METRIKA_ID, 'reachGoal', resolvedGoal, params);
+    recentGoals.set(dedupKey, now);
   } catch (err) {
     console.warn('Failed to reachGoal in Metrika:', err);
   }
