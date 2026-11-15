@@ -40,6 +40,8 @@ const MIN_INTERVAL_MS = 15 * 1000; // 15 seconds cooldown between any submission
 const WINDOW_MS = 10 * 60 * 1000;  // 10 minutes sliding window
 const MAX_SUBMISSIONS_PER_WINDOW = 3; // Maximum 3 leads per 10 minutes from a single device
 
+let submittingLock = false;
+
 /**
  * Checks client-side rate limits using localStorage.
  * Prevents spam bots and rapid duplicate submissions (e.g. 150 clicks).
@@ -146,50 +148,62 @@ function recordSubmission(phoneClean: string, name?: string) {
  * Includes rate limiting, flood protection, and honeypot antispam.
  */
 export async function sendLead(payload: LeadSubmissionPayload): Promise<LeadSubmissionResult> {
-  const {
-    name,
-    phone,
-    productName,
-    brand,
-    series,
-    model,
-    price,
-    priceWithInstallation,
-    area,
-    city,
-    quizData,
-    source,
-    sourcePage,
-    comment,
-    website,
-  } = payload;
-
-  const cleanDigits = (phone || '').replace(/\D/g, '');
-  if (!phone || cleanDigits.length < 10) {
+  if (submittingLock) {
     return {
       ok: false,
-      error: 'Пожалуйста, укажите корректный номер телефона (не менее 10 цифр)',
+      error: 'Заявка уже отправляется, пожалуйста, подождите пару секунд...',
     };
   }
+  submittingLock = true;
 
-  // Rate limiting check
-  const rateLimit = checkRateLimit(cleanDigits, name);
-  if (!rateLimit.allowed) {
-    return {
-      ok: false,
-      error: rateLimit.error,
-    };
-  }
+  try {
+    const {
+      name,
+      phone,
+      productName,
+      brand,
+      series,
+      model,
+      price,
+      priceWithInstallation,
+      area,
+      city,
+      quizData,
+      source,
+      sourcePage,
+      comment,
+      website,
+    } = payload;
 
-  // Honeypot bot protection
-  const honeypot = website ? String(website).trim() : '';
-  if (honeypot.length > 0) {
-    console.warn('[SPAM BLOCKED]: Honeypot field was filled by bot');
-    return {
-      ok: true,
-      message: 'Спасибо! Ваша заявка успешно принята.',
-    };
-  }
+    const cleanDigits = (phone || '').replace(/\D/g, '');
+    const isValidRuPhone =
+      cleanDigits.length === 10 ||
+      (cleanDigits.length === 11 && (cleanDigits.startsWith('7') || cleanDigits.startsWith('8')));
+    if (!phone || !isValidRuPhone) {
+      return {
+        ok: false,
+        error: 'Пожалуйста, укажите корректный российский номер телефона (10 цифр после +7)',
+      };
+    }
+
+    // Honeypot bot protection (do not record or fire Metrika goal)
+    const honeypot = website ? String(website).trim() : '';
+    if (honeypot.length > 0) {
+      console.warn('[SPAM BLOCKED]: Honeypot field was filled by bot');
+      return {
+        ok: true,
+        message: 'Спасибо! Ваша заявка успешно принята.',
+      };
+    }
+
+    // Rate limiting check
+    const rateLimit = checkRateLimit(cleanDigits, name);
+    if (!rateLimit.allowed) {
+      return {
+        ok: false,
+        error: rateLimit.error,
+      };
+    }
 
   const dateTimeStr =
     new Date().toLocaleString('ru-RU', {
@@ -272,7 +286,7 @@ export async function sendLead(payload: LeadSubmissionPayload): Promise<LeadSubm
       clearTimeout(gwTimeout);
       if (gwRes.ok) {
         recordSubmission(cleanDigits, name);
-        reachGoal('lead_submit', { productName, source });
+        reachGoal('send-order-83ee', { productName, source });
         return {
           ok: true,
           message: 'Спасибо! Ваша заявка успешно принята и зафиксирована.',
@@ -283,7 +297,8 @@ export async function sendLead(payload: LeadSubmissionPayload): Promise<LeadSubm
     }
   }
 
-  // 1. Try sending directly to FormSubmit (works on static GitHub Pages)
+  // 2. Try sending directly to FormSubmit (works on static GitHub Pages)
+  let formSubmitError = '';
   try {
     const res = await fetch(FORMSUBMIT_ENDPOINT, {
       method: 'POST',
@@ -299,7 +314,7 @@ export async function sendLead(payload: LeadSubmissionPayload): Promise<LeadSubm
 
     if (isSuccess) {
       recordSubmission(cleanDigits, name);
-      reachGoal('lead_submit', { productName, source });
+      reachGoal('send-order-83ee', { productName, source });
       return {
         ok: true,
         message: 'Спасибо! Ваша заявка успешно принята. Мы свяжемся с вами в ближайшее время.',
@@ -307,18 +322,17 @@ export async function sendLead(payload: LeadSubmissionPayload): Promise<LeadSubm
     }
 
     if (data.message && typeof data.message === 'string' && data.message.includes('Activation')) {
-      console.warn('FormSubmit requires email activation for', RECIPIENT_EMAIL);
-      recordSubmission(cleanDigits, name);
-      return {
-        ok: true,
-        message: 'Спасибо! Заявка зарегистрирована. Специалист свяжется с вами по указанному номеру.',
-      };
+      console.error('FormSubmit requires email activation for', RECIPIENT_EMAIL);
+      formSubmitError = 'activation_required';
+    } else {
+      formSubmitError = data.message || `HTTP ${res.status}`;
     }
   } catch (err) {
-    console.warn('FormSubmit direct fetch failed, attempting local /api/lead fallback...', err);
+    console.warn('FormSubmit direct fetch failed, attempting /api/lead fallback...', err);
+    formSubmitError = 'network_error';
   }
 
-  // 2. Fallback to /api/lead (if running in Node.js / Docker / local server)
+  // 3. Fallback to /api/lead (ONLY if running on a Node.js server returning valid JSON ok: true)
   try {
     const apiRes = await fetch('/api/lead', {
       method: 'POST',
@@ -326,20 +340,28 @@ export async function sendLead(payload: LeadSubmissionPayload): Promise<LeadSubm
       body: JSON.stringify(payload),
     });
 
-    if (apiRes.ok) {
-      recordSubmission(cleanDigits, name);
-      reachGoal('lead_submit', { productName, source });
-      return {
-        ok: true,
-        message: 'Спасибо! Ваша заявка успешно принята. Мы свяжемся с вами в ближайшее время.',
-      };
+    const contentType = apiRes.headers.get('content-type') || '';
+    if (apiRes.ok && contentType.includes('application/json')) {
+      const apiData = await apiRes.json().catch(() => ({}));
+      if (apiData.ok === true) {
+        recordSubmission(cleanDigits, name);
+        reachGoal('send-order-83ee', { productName, source });
+        return {
+          ok: true,
+          message: 'Спасибо! Ваша заявка успешно принята. Мы свяжемся с вами в ближайшее время.',
+        };
+      }
     }
   } catch (err) {
-    console.error('All lead submit methods failed', err);
+    console.error('All lead submit methods failed', err, formSubmitError);
   }
 
   return {
     ok: false,
-    error: 'Не удалось отправить заявку через форму. Пожалуйста, позвоните нам напрямую: +7 (4232) 76-11-61.',
+    error:
+      'Не удалось автоматически отправить заявку через форму. Пожалуйста, позвоните нам напрямую: +7 (4232) 76-11-61 или напишите в WhatsApp: +7 (914) 706-11-61.',
   };
+  } finally {
+    submittingLock = false;
+  }
 }
