@@ -5,7 +5,7 @@ import { BRANDS } from '@/data/brands';
 export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://кондиционеры-владивосток.рф';
+  const baseUrl = 'https://центр-кондиционеров.рф';
 
   // Static indexable canonical pages
   const staticPages = [

@@ -6,7 +6,7 @@ import { YandexMetrika } from '@/components/analytics/YandexMetrika';
 import { CookieBanner } from '@/components/ui/CookieBanner';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://кондиционеры-владивосток.рф'),
+  metadataBase: new URL('https://центр-кондиционеров.рф'),
   title: 'Кондиционеры с установкой во Владивостоке под ключ | Центр кондиционеров',
   description: 'Продажа и профессиональная установка сплит-систем во Владивостоке, Артёме и Уссурийске. Гарантия до 4 лет, аккуратный монтаж, оплата после выполнения. Проверенные бренды MDV, Amston, Dahatsu, Hunberg.',
   keywords: [
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Кондиционеры с установкой во Владивостоке под ключ | Центр кондиционеров',
     description: 'Продажа и установка климатической техники во Владивостоке. Гарантия до 4 лет, оплата после монтажа.',
-    url: 'https://кондиционеры-владивосток.рф',
+    url: 'https://центр-кондиционеров.рф',
     siteName: 'Центр Кондиционеров',
     locale: 'ru_RU',
     type: 'website',

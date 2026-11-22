@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Подбор кондиционера за 30 секунд | Центр Кондиционеров',
     description: 'Интерактивный мастер подбора сплит-системы под площадь и тип помещения во Владивостоке.',
-    url: 'https://кондиционеры-владивосток.рф/selection',
+    url: 'https://центр-кондиционеров.рф/selection',
     type: 'website'
   }
 };

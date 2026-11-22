@@ -9,6 +9,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: ['/api/']
     },
-    sitemap: 'https://кондиционеры-владивосток.рф/sitemap.xml'
+    sitemap: 'https://центр-кондиционеров.рф/sitemap.xml'
   };
 }

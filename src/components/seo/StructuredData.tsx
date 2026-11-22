@@ -22,7 +22,7 @@ export const StructuredData: React.FC<StructuredDataProps> = ({ type = 'localBus
         '@type': 'ListItem',
         position: index + 1,
         name: crumb.name,
-        item: crumb.url.startsWith('http') ? crumb.url : `https://кондиционеры-владивосток.рф${crumb.url}`
+        item: crumb.url.startsWith('http') ? crumb.url : `https://центр-кондиционеров.рф${crumb.url}`
       }))
     };
 
@@ -42,7 +42,7 @@ export const StructuredData: React.FC<StructuredDataProps> = ({ type = 'localBus
         '@type': 'CollectionPage',
         name: product.name,
         description: product.description || product.name,
-        url: `https://кондиционеры-владивосток.рф/catalog/${product.slug}`,
+        url: `https://центр-кондиционеров.рф/catalog/${product.slug}`,
         brand: {
           '@type': 'Brand',
           name: product.brand
@@ -61,7 +61,7 @@ export const StructuredData: React.FC<StructuredDataProps> = ({ type = 'localBus
       '@context': 'https://schema.org',
       '@type': 'Product',
       name: product.name,
-      image: `https://кондиционеры-владивосток.рф${product.image}`,
+      image: `https://центр-кондиционеров.рф${product.image}`,
       description: product.description || product.name,
       brand: {
         '@type': 'Brand',
@@ -72,7 +72,7 @@ export const StructuredData: React.FC<StructuredDataProps> = ({ type = 'localBus
     if (product.price) {
       productSchema.offers = {
         '@type': 'Offer',
-        url: `https://кондиционеры-владивосток.рф/catalog/${product.slug}`,
+        url: `https://центр-кондиционеров.рф/catalog/${product.slug}`,
         priceCurrency: 'RUB',
         price: product.price,
         description: product.priceFrom ? 'Цена оборудования от указанной суммы' : 'Цена оборудования',
@@ -82,7 +82,7 @@ export const StructuredData: React.FC<StructuredDataProps> = ({ type = 'localBus
     } else if (product.priceWithInstallation) {
       productSchema.offers = {
         '@type': 'Offer',
-        url: `https://кондиционеры-владивосток.рф/catalog/${product.slug}`,
+        url: `https://центр-кондиционеров.рф/catalog/${product.slug}`,
         priceCurrency: 'RUB',
         price: product.priceWithInstallation,
         description: 'Комплексная цена с профессиональным монтажом под ключ',
