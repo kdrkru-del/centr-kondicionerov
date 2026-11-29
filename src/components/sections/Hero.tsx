@@ -17,12 +17,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenModal }) => {
       {/* 1. ПРАВАЯ ЧАСТЬ: ПОЛНОРАЗМЕРНАЯ ФОТОГРАФИЯ КЛИМАТИЧЕСКОЙ ТЕХНИКИ С ПОТОКОМ ВОЗДУХА */}
       <div className="hidden lg:block absolute right-0 top-0 bottom-0 w-1/2 xl:w-[52%] z-0 pointer-events-none select-none">
         <Image
-          src={getAssetUrl('/images/hero/daikin-flagship-hero.jpg')}
+          src={getAssetUrl('/images/hero/luxury-bright-living-room.jpg')}
           alt="Профессиональные климатические системы во Владивостоке"
           fill
           priority
           sizes="(max-width: 1280px) 50vw, 52vw"
-          className="object-cover object-[center_right]"
+          className="object-cover object-[65%_35%]"
         />
         {/* Мягкий градиент перехода между текстом и изображением */}
         <div className="absolute inset-y-0 left-0 w-32 xl:w-48 bg-gradient-to-r from-[#F0F5FA] via-[#F0F5FA]/80 to-transparent" />
@@ -129,12 +129,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenModal }) => {
           <div className="lg:hidden pt-4 pb-1">
             <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] rounded-2xl overflow-hidden shadow-md border border-slate-200/80">
               <Image
-                src={getAssetUrl('/images/hero/daikin-flagship-hero.jpg')}
+                src={getAssetUrl('/images/hero/luxury-bright-living-room.jpg')}
                 alt="Настенная сплит-система с установкой"
                 fill
                 priority
                 sizes="100vw"
-                className="object-cover object-[center_right]"
+                className="object-cover object-[65%_35%]"
               />
             </div>
           </div>

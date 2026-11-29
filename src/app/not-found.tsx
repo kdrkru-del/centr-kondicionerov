@@ -4,7 +4,7 @@ import { Metadata } from 'next';
 import { Home, Search, Sparkles } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Страница не найдена (404) | Центр Кондиционеров',
+  title: 'Страница не найдена (404) | Центр кондиционеров',
   description: 'Запрашиваемая страница не существует или была перемещена.',
   robots: {
     index: false,

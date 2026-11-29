@@ -42,7 +42,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenModal }) => {
 
   return (
     <>
-      {/* Основная линия навигации (Daikin Corporate Clean Style) */}
+      {/* Основная линия навигации (корпоративный чистый стиль) */}
       <header
         className={`sticky top-0 z-40 transition-all duration-200 ${
           isScrolled

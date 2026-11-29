@@ -5,7 +5,7 @@ import { COMPANY_CONFIG } from '@/config/company';
 import { ShieldCheck, ArrowLeft, Lock, Building2 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Политика конфиденциальности и обработки персональных данных | Центр Кондиционеров',
+  title: 'Политика конфиденциальности и обработки персональных данных | Центр кондиционеров',
   description: 'Официальная политика обработки и защиты персональных данных пользователей сайта компании Центр Кондиционеров (ООО «Окна-Центр») в соответствии с ФЗ №152-ФЗ.',
   robots: {
     index: true,

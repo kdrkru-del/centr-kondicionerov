@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/images/hero/daikin-flagship-hero.jpg',
+        url: '/images/hero/luxury-bright-living-room.jpg',
         width: 1200,
         height: 630,
         alt: 'Центр кондиционеров - продажа и установка во Владивостоке'

@@ -58,7 +58,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const brand = BRANDS.find((b) => b.slug === lowerSlug);
   if (brand) {
     return {
-      title: `Кондиционеры ${brand.name} во Владивостоке — купить с установкой | Центр Кондиционеров`,
+      title: `Кондиционеры ${brand.name} во Владивостоке — купить с установкой | Центр кондиционеров`,
       description: `Сплит-системы ${brand.name} во Владивостоке, Артёме и Уссурийске. Продажа с гарантией до 4 лет и профессиональным монтажом. Актуальные цены и наличие.`,
       alternates: {
         canonical: `/catalog/${brand.slug}`
@@ -84,7 +84,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const metaDescription = `${product.name}${areaPart}. Продажа, доставка и профессиональный монтаж во Владивостоке, Артёме и Уссурийске. Гарантия до 4 лет.`;
 
   return {
-    title: `${product.name} во Владивостоке — купить с установкой | Центр Кондиционеров`,
+    title: `${product.name} во Владивостоке — купить с установкой | Центр кондиционеров`,
     description: metaDescription,
     alternates: {
       canonical: `/catalog/${product.slug}`
