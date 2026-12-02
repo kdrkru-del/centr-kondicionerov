@@ -261,12 +261,14 @@ export async function sendLead(payload: LeadSubmissionPayload): Promise<LeadSubm
   body['Страница отправки'] = resolvedUrl;
   body['Дата и время'] = dateTimeStr;
 
-  // 1. Первичная фиксация в базе данных РФ через Lead Gateway (если настроен внешний шлюз)
-  const leadGatewayUrl = (process.env.NEXT_PUBLIC_LEAD_GATEWAY_URL && !process.env.NEXT_PUBLIC_LEAD_GATEWAY_URL.includes('localhost')) ? process.env.NEXT_PUBLIC_LEAD_GATEWAY_URL : '';
+  // 1. Первичная фиксация в базе данных РФ через Lead Gateway (api.tehuchet24.ru)
+  const leadGatewayUrl = (process.env.NEXT_PUBLIC_LEAD_GATEWAY_URL && !process.env.NEXT_PUBLIC_LEAD_GATEWAY_URL.includes('localhost'))
+    ? process.env.NEXT_PUBLIC_LEAD_GATEWAY_URL
+    : 'https://api.tehuchet24.ru/api/lead/kondicionery';
   if (leadGatewayUrl) {
     try {
       const gwController = new AbortController();
-      const gwTimeout = setTimeout(() => gwController.abort(), 2500);
+      const gwTimeout = setTimeout(() => gwController.abort(), 8000);
       const gwRes = await fetch(leadGatewayUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
