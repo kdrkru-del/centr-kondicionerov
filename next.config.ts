@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
   ...(isGhPages
     ? {
         output: 'export',
+        trailingSlash: true,
         basePath: '',
         env: {
           NEXT_PUBLIC_BASE_PATH: '',

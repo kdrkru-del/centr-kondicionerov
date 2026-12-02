@@ -53,7 +53,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenModal }) => {
           {/* Action CTA Buttons directly after Subtitle */}
           <div className="flex flex-wrap items-center gap-2 pt-1 text-xs font-bold text-slate-700">
             <span className="bg-amber-100 text-amber-900 px-3 py-1 rounded-lg">Сплит-системы от 18 900 ₽</span>
-            <span className="bg-blue-100 text-blue-900 px-3 py-1 rounded-lg">Установка от 10 000 ₽</span>
+            <span className="bg-blue-100 text-blue-900 px-3 py-1 rounded-lg">Установка от 7 500 ₽</span>
             <span className="bg-emerald-100 text-emerald-900 px-3 py-1 rounded-lg">Оплата по факту монтажа</span>
           </div>
 

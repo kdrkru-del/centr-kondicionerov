@@ -5,14 +5,14 @@ import { COMPANY_CONFIG } from '@/config/company';
 import { ShieldCheck, Clock, CheckCircle2, Wrench, ArrowRight, Phone } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Установка кондиционеров во Владивостоке — стоимость монтажа под ключ | Центр кондиционеров',
-  description: 'Профессиональная установка сплит-систем во Владивостоке, Артёме и Уссурийске. Аккуратный монтаж за 2–4 часа без пыли и повреждений отделки, гарантия до 4 лет, оплата после выполнения работ.',
+  title: 'Установка кондиционеров во Владивостоке — монтаж от 7 500 ₽ | Центр кондиционеров',
+  description: 'Профессиональная установка сплит-систем во Владивостоке, Артёме и Уссурийске от 7 500 ₽. Аккуратный монтаж за 2–4 часа без пыли и повреждений отделки, гарантия до 4 лет, оплата после выполнения работ.',
   alternates: {
     canonical: '/installation'
   },
   openGraph: {
-    title: 'Установка кондиционеров во Владивостоке под ключ | Центр кондиционеров',
-    description: 'Монтаж сплит-систем с гарантией до 4 лет. Выезд в день обращения во Владивостоке, Артёме и Уссурийске.',
+    title: 'Установка кондиционеров во Владивостоке — монтаж от 7 500 ₽ | Центр кондиционеров',
+    description: 'Монтаж сплит-систем от 7 500 ₽ с гарантией до 4 лет. Выезд в день обращения во Владивостоке, Артёме и Уссурийске.',
     url: 'https://центр-кондиционеров.рф/installation',
     type: 'website'
   }
@@ -52,13 +52,13 @@ export default function InstallationPage() {
         <div className="max-w-3xl mb-12">
           <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wider mb-4">
             <Wrench className="w-3.5 h-3.5 text-blue-600" />
-            <span>Профессиональный монтаж</span>
+            <span>Профессиональный монтаж от 7 500 ₽</span>
           </div>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight mb-4">
             Установка кондиционеров <br />во Владивостоке
           </h1>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-            Продаём и профессионально устанавливаем надежные сплит-системы в квартирах, частных домах и офисах. Работаем во Владивостоке, Артёме и Уссурийске. {COMPANY_CONFIG.warrantyText}.
+            Продаём и профессионально устанавливаем надежные сплит-системы в квартирах, частных домах и офисах. Стандартный монтаж — от 7 500 ₽. Работаем во Владивостоке, Артёме и Уссурийске. {COMPANY_CONFIG.warrantyText}.
           </p>
         </div>
 
